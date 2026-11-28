@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Molly Guild Hall</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f2fb;--surface:#fff;--ink:#241f4a;--muted:#6a6590;--line:#dcd8ee;--gold:#f2b230;--gold-ink:#3b2a00;--mint:#2f9e83;--shadow:0 2px 0 var(--line);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17142f;--surface:#221e44;--ink:#f1eefc;--muted:#a9a3d1;--line:#38336b;--gold:#f2b230;--gold-ink:#3b2a00;--mint:#6fdcbf}}
+:root[data-theme="dark"]{--bg:#17142f;--surface:#221e44;--ink:#f1eefc;--muted:#a9a3d1;--line:#38336b;--gold:#f2b230;--gold-ink:#3b2a00;--mint:#6fdcbf}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Fredoka",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5}
+main{max-width:980px;margin:0 auto;padding:20px 16px 56px}
+header{padding:28px 0 8px}
+h1{font-size:clamp(2.4rem,9vw,4.2rem);line-height:1;margin:0;font-weight:600;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:8px 0 0;font-size:1.05rem}
+.banner{display:inline-block;background:var(--gold);color:var(--gold-ink);border-radius:999px;padding:3px 12px;font-size:.9rem;margin-top:12px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:22px 0 6px}
+.facts div{min-width:110px}
+.facts b{display:block;font-size:1.7rem;font-weight:600}
+.facts span{color:var(--muted);font-size:.95rem}
+.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0;align-items:end}
+.pod{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px 12px;text-align:center;box-shadow:var(--shadow);cursor:pointer;font:inherit;color:inherit;width:100%}
+.pod.p1{background:var(--gold);color:var(--gold-ink);border-color:var(--gold);padding-top:26px;padding-bottom:26px}
+.pod .medal{font-size:1.5rem;display:block}
+.pod .nm{font-weight:600;font-size:1.1rem;overflow-wrap:anywhere}
+.pod .vl{font-size:.95rem;opacity:.85}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 14px}
+input[type=search]{flex:1 1 200px;font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:10px 14px}
+button.btn{font:inherit;font-weight:500;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:10px 16px;cursor:pointer}
+button.btn.go{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.wrap{overflow-x:auto;background:var(--surface);border:2px solid var(--line);border-radius:18px}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{padding:11px 14px;text-align:left;white-space:nowrap}
+th{font-weight:500;color:var(--muted);border-bottom:2px solid var(--line);cursor:pointer;user-select:none}
+th[aria-sort] {color:var(--ink)}
+td.n,th.n{text-align:right}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--bg)}
+tbody tr+tr td{border-top:1px solid var(--line)}
+td.rk{color:var(--muted);width:48px}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+dialog{border:2px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);padding:22px;width:min(92vw,520px)}
+dialog::backdrop{background:rgba(20,16,50,.55)}
+dialog h2{margin:0 0 12px;font-size:1.8rem;font-weight:600;overflow-wrap:anywhere}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0 0 16px}
+dt{color:var(--muted)}dd{margin:0;font-weight:500}
+dd small{color:var(--muted);font-weight:400}
+textarea{width:100%;min-height:200px;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px}
+.help{color:var(--muted);font-size:.95rem;margin:0 0 10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.err{color:#c0392b;margin:8px 0 0;min-height:1.4em}
+@media (prefers-color-scheme:dark){.err{color:#ff8f80}}
+@media (max-width:520px){.podium{gap:8px}.pod{padding:12px 6px}.pod.p1{padding-top:20px;padding-bottom:20px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1 id="gname">Molly</h1>
+  <p class="sub" id="gsub">MapleStory Idle guild on Bera</p>
+  <span class="banner" id="banner" hidden>Showing sample data. Use “Update stats” to add your own.</span>
+</header>
+
+<div class="facts" id="facts"></div>
+<div class="podium" id="podium"></div>
+
+<div class="bar">
+  <input type="search" id="q" placeholder="Search members" aria-label="Search members">
+  <button class="btn go" id="edit">Update stats</button>
+</div>
+<div class="wrap"><table id="tbl"></table></div>
+</main>
+
+<dialog id="prof"><h2 id="pname"></h2><dl id="pdl"></dl><div class="row"><button class="btn" data-close>Close</button></div></dialog>
+
+<dialog id="ed">
+  <h2>Update stats</h2>
+  <p class="help">Paste a table: first row is the column names, first column is the member name. Copied tables and CSV both work. This preview only saves on your own device.</p>
+  <textarea id="ta" spellcheck="false" aria-label="Guild stats data"></textarea>
+  <p class="err" id="err" role="alert"></p>
+  <div class="row"><button class="btn go" id="apply">Show my stats</button><button class="btn" id="reset">Use sample data</button><button class="btn" data-close>Cancel</button></div>
+</dialog>
+
+<script>
+const SAMPLE=`Member,Class,Level,Combat Power,Role
+Molly,Bishop,212,48200000,Leader
+Pip,Night Lord,208,45100000,Officer
+Bramble,Hero,205,41800000,Officer
+Juniper,Arch Mage,203,39400000,Member
+Tofu,Marksman,201,37250000,Member
+Clover,Shadower,198,34900000,Member
+Mochi,Paladin,196,32100000,Member
+Basil,Corsair,194,29800000,Member
+Nimbus,Dawn Warrior,190,27300000,Member
+Sprout,Buccaneer,187,24600000,Member
+Echo,Evan,183,21900000,Member
+Pebble,Mercedes,179,19400000,Member`;
+let cols=[],rows=[],sort={c:3,d:-1},q='',usingSample=true;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function split(line,d){if(d==='\t')return line.split('\t').map(s=>s.trim());const o=[];let cur='',inq=false;for(const ch of line){if(ch==='"')inq=!inq;else if(ch===','&&!inq){o.push(cur.trim());cur=''}else cur+=ch}o.push(cur.trim());return o}
+function parse(t){const L=t.split(/\r?\n/).filter(l=>l.trim());if(L.length<2)return null;const d=L[0].includes('\t')?'\t':',';const c=split(L[0],d);if(c.length<2)return null;return{c,r:L.slice(1).map(l=>{const p=split(l,d);return c.map((_,i)=>p[i]??'')})}}
+function num(v){const m=String(v).replace(/,/g,'').trim().match(/^(-?\d+(?:\.\d+)?)\s*([kmbt])?$/i);if(!m)return NaN;return parseFloat(m[1])*({k:1e3,m:1e6,b:1e9,t:1e12}[(m[2]||'').toLowerCase()]||1)}
+const isNum=i=>rows.length>0&&rows.every(r=>!isNaN(num(r[i])));
+const show=v=>{const n=num(v);return(/^[\d,.\s-]+$/.test(v)&&!isNaN(n))?n.toLocaleString('en-US'):v};
+function load(text,sample){const p=parse(text);if(!p)return false;cols=p.c;rows=p.r;usingSample=sample;
+  const first=cols.findIndex((_,i)=>i>0&&isNum(i));sort={c:first<0?0:cols.length>3&&isNum(3)?3:first,d:-1};
+  $('banner').hidden=!sample;render();return true}
+function keyCol(){if(sort.c>0&&isNum(sort.c))return sort.c;return cols.findIndex((_,i)=>i>0&&isNum(i))}
+function sorted(){const c=sort.c,n=isNum(c);return[...rows].sort((a,b)=>{const x=n?num(a[c]):a[c].toLowerCase(),y=n?num(b[c]):b[c].toLowerCase();return(x>y?1:x<y?-1:0)*sort.d})}
+function render(){
+  const k=keyCol();
+  const total=k>0?rows.reduce((s,r)=>s+num(r[k]),0):0;
+  const abbr=n=>n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':String(n);
+  $('facts').innerHTML=`<div><b>${rows.length}</b><span>members</span></div>`+(k>0?`<div><b>${abbr(total)}</b><span>total ${esc(cols[k])}</span></div><div><b>${abbr(total/rows.length)}</b><span>average ${esc(cols[k])}</span></div>`:'');
+  if(k>0){const top=[...rows].sort((a,b)=>num(b[k])-num(a[k])).slice(0,3);const order=[1,0,2].filter(i=>top[i]);const med=['🥇','🥈','🥉'];
+    $('podium').innerHTML=order.map(i=>`<button class="pod ${i===0?'p1':''}" data-name="${esc(top[i][0])}"><span class="medal">${med[i]}</span><span class="nm">${esc(top[i][0])}</span><span class="vl">${esc(show(top[i][k]))}</span></button>`).join('');
+    $('podium').hidden=false}else $('podium').hidden=true;
+  let list=sorted();if(q)list=list.filter(r=>r.join(' ').toLowerCase().includes(q));
+  const head=cols.map((c,i)=>`<th class="${isNum(i)?'n':''}" data-c="${i}" tabindex="0" ${sort.c===i?`aria-sort="${sort.d<0?'descending':'ascending'}"`:''}>${esc(c)}${sort.c===i?(sort.d<0?' ▼':' ▲'):''}</th>`).join('');
+  const body=list.map((r,ri)=>`<tr data-name="${esc(r[0])}"><td class="rk">${ri+1}</td>${r.map((v,i)=>`<td class="${isNum(i)?'n':''}">${esc(show(v))}</td>`).join('')}</tr>`).join('');
+  $('tbl').innerHTML=`<thead><tr><th>#</th>${head}</tr></thead><tbody>${body||''}</tbody>`;
+  if(!list.length)$('tbl').insertAdjacentHTML('afterend','');
+}
+function profile(name){const r=rows.find(x=>x[0]===name);if(!r)return;$('pname').textContent=r[0];
+  $('pdl').innerHTML=cols.map((c,i)=>{if(i===0)return'';let extra='';if(isNum(i)){const rank=rows.filter(x=>num(x[i])>num(r[i])).length+1;extra=` <small>(rank ${rank} of ${rows.length})</small>`}
+  return`<dt>${esc(c)}</dt><dd>${esc(show(r[i]))}${extra}</dd>`}).join('');$('prof').showModal()}
+function setSort(c){sort=sort.c===c?{c,d:-sort.d}:{c,d:isNum(c)?-1:1};render()}
+document.addEventListener('click',e=>{
+  const th=e.target.closest('th[data-c]');if(th)return setSort(+th.dataset.c);
+  const t=e.target.closest('[data-name]');if(t)return profile(t.dataset.name);
+  if(e.target.closest('[data-close]'))e.target.closest('dialog').close()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){const th=e.target.closest&&e.target.closest('th[data-c]');if(th)setSort(+th.dataset.c)}});
+$('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
+$('edit').onclick=()=>{$('ta').value=[cols,...rows].map(r=>r.join(',')).join('\n');$('err').textContent='';$('ed').showModal()};
+$('apply').onclick=()=>{const t=$('ta').value;if(!load(t,false)){$('err').textContent='Needs a header row, at least one member row, and at least two columns.';return}
+  try{localStorage.setItem('guildData',t)}catch(e){}$('ed').close()};
+$('reset').onclick=()=>{try{localStorage.removeItem('guildData')}catch(e){}load(SAMPLE,true);$('ed').close()};
+let saved=null;try{saved=localStorage.getItem('guildData')}catch(e){}
+if(!(saved&&load(saved,false)))load(SAMPLE,true);
+</script>
+</body>
+</html>
